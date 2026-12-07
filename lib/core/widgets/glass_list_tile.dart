@@ -23,13 +23,24 @@ class AppGlassListTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return lg.GlassListTile(
+    final tile = lg.GlassListTile(
       leading: leading,
       title: Text(title),
       subtitle: subtitle == null ? null : Text(subtitle!),
       trailing: trailing,
       onTap: onTap,
-      isLast: isLast,
+    );
+
+    // 1.x 起分隔线由父级负责。分组列表仍按 isLast 在行间插入发丝分隔线。
+    if (isLast) return tile;
+
+    final indent = leading != null ? 56.0 : 16.0;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        tile,
+        lg.GlassDivider(indent: indent),
+      ],
     );
   }
 }

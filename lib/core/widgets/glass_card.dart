@@ -6,6 +6,8 @@ import '../../app/design/app_spacing.dart';
 import '../../app/theme/theme_extensions.dart';
 
 /// 项目统一玻璃卡片，圆角对齐 iOS 26 [AppRadius.card]（20pt）。
+///
+/// 使用 [lg.GlassContainer.card]，`GlassCard` 已在 1.x 弃用。
 class AppGlassCard extends StatelessWidget {
   const AppGlassCard({required this.child, this.padding, super.key});
 
@@ -16,7 +18,7 @@ class AppGlassCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final glass = context.glass;
 
-    return lg.GlassCard(
+    return lg.GlassContainer.card(
       padding: padding ?? const EdgeInsets.all(AppSpacing.lg),
       shape: const lg.LiquidRoundedSuperellipse(borderRadius: AppRadius.card),
       settings: glass.surfaceSettings,

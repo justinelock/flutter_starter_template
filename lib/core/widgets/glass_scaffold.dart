@@ -28,12 +28,18 @@ class AppGlassScaffold extends StatelessWidget {
       decoration: BoxDecoration(gradient: gradient),
     );
 
-    return lg.GlassScaffold(
-      background: background,
-      settings: glass.pageSettings,
-      body: body,
-      appBar: appBar,
-      bottomBar: bottomNavigationBar,
+    // 1.x 的 GlassScaffold 内部是 CupertinoPageScaffold，不再注册 Material Scaffold。
+    // 外层透明 Scaffold 只给 ScaffoldMessenger 提供 SnackBar 宿主，键盘避让仍由玻璃层处理。
+    return Scaffold(
+      backgroundColor: Colors.transparent,
+      resizeToAvoidBottomInset: false,
+      body: lg.GlassScaffold(
+        background: background,
+        settings: glass.pageSettings,
+        body: body,
+        appBar: appBar,
+        bottomBar: bottomNavigationBar,
+      ),
     );
   }
 }

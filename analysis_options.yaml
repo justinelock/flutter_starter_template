@@ -6,6 +6,12 @@ analyzer:
     - '**/*.freezed.dart'
     # 第三方 liquid_glass_widgets 源码不属于本项目模板源码，避免依赖示例 warning 影响项目 analyze。
     - 'liquid_glass_widgets/**'
+    - build/**
+    - android/**
+    - ios/**
+    - web/**
+    - macos/**
+    - linux/**
 
 linter:
   rules:
