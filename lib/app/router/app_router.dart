@@ -42,47 +42,11 @@ final routerProvider = Provider<GoRouter>((ref) {
     /// 路由重定向守卫 (Redirect Guard)
     /// 
     /// 这是应用的安全屏障，决定了用户在特定状态下能访问哪些页面。
-    redirect: (context, state) {
-      final location = state.matchedLocation;
-      final publicRoutes = {AppRoutes.login, AppRoutes.register};
-
-      // 1. 引导期策略：
-      // 如果应用正在加载基础数据（如检查更新、加载品牌配置等），强制停留在 Splash 页。
-      // 理由：确保应用进入业务逻辑前，必要的配置已经就绪，防止页面报错。
-      if (bootstrap.isLoading || bootstrap.hasError) {
-        return location == AppRoutes.splash ? null : AppRoutes.splash;
-      }
-
-      // 2. 认证未知状态策略：
-      // 刚启动时还没确定用户是否有 Token，暂时留在 Splash 等待 AuthController 初始化完成。
-      if (auth.status == AuthStatus.unknown) {
-        return AppRoutes.splash;
-      }
-
-      // 3. 未认证逻辑：
-      // 如果用户未登录且当前正试图访问非公开页面（如首页、设置），强制跳转至登录页。
-      if (auth.status == AuthStatus.unauthenticated &&
-          location == AppRoutes.splash) {
-        return AppRoutes.login;
-      }
-      
-      if (!auth.isAuthenticated && !publicRoutes.contains(location)) {
-        return AppRoutes.login;
-      }
-
-      // 4. 已认证逻辑：
-      // 如果用户已登录，且当前试图访问登录页、注册页或启动页，则自动重定向至首页。
-      // 理由：提升用户体验，避免用户在已登录状态下重复操作登录流程。
-      if (auth.isAuthenticated &&
-          (location == AppRoutes.login ||
-              location == AppRoutes.register ||
-              location == AppRoutes.splash)) {
-        return AppRoutes.home;
-      }
-
-      // 返回 null 代表允许本次导航。
-      return null;
-    },
+    redirect: (context, state) => authRedirect(
+      bootstrapping: bootstrap.isLoading || bootstrap.hasError,
+      status: auth.status,
+      location: state.matchedLocation,
+    ),
     
     /// 路由表定义
     routes: [
@@ -136,3 +100,28 @@ final routerProvider = Provider<GoRouter>((ref) {
     errorBuilder: (context, state) => const NotFoundPage(),
   );
 }, name: 'routerProvider');
+
+const _publicRoutes = {AppRoutes.login, AppRoutes.register};
+
+/// 启动与登录守卫。引导未完成或登录态未知时留在启动页。
+String? authRedirect({
+  required bool bootstrapping,
+  required AuthStatus status,
+  required String location,
+}) {
+  if (bootstrapping) {
+    return location == AppRoutes.splash ? null : AppRoutes.splash;
+  }
+  if (status == AuthStatus.unknown) {
+    return AppRoutes.splash;
+  }
+  final authenticated = status == AuthStatus.authenticated;
+  if (!authenticated && !_publicRoutes.contains(location)) {
+    return AppRoutes.login;
+  }
+  if (authenticated &&
+      (_publicRoutes.contains(location) || location == AppRoutes.splash)) {
+    return AppRoutes.home;
+  }
+  return null;
+}

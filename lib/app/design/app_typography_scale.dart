@@ -42,10 +42,6 @@ class AdaptiveTypographyScale {
   final double readingTextScale;
   final bool isWeb;
 
-  bool get isCompact => layoutSize == AppLayoutSize.compact;
-  bool get isMedium => layoutSize == AppLayoutSize.medium;
-  bool get isExpanded => layoutSize == AppLayoutSize.expanded;
-
   /// 从运行时上下文生成字号缩放配置。
   factory AdaptiveTypographyScale.fromContext(BuildContext context) {
     // MaterialApp 构建 theme 时可能还没有上层 MediaQuery；此时从 View 读取

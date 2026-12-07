@@ -5,7 +5,6 @@
   "register": "注册",
   "settings": "设置",
   "home": "首页",
-  "signInTitle": "登录",
   "registerTitle": "创建账号",
   "emailLabel": "邮箱",
   "mobileLabel": "手机号",
@@ -53,7 +52,6 @@
   "englishOption": "英文",
   "userLabel": "用户",
   "guestUser": "访客",
-  "platformLabel": "平台",
   "featureFlags": "功能开关",
   "requiredUpdateTitle": "需要更新",
   "updateAvailableTitle": "发现新版本",
@@ -61,18 +59,6 @@
   "updateContentTitle": "更新内容",
   "latestVersionShortLabel": "最新版本",
   "currentVersionShortLabel": "当前版本",
-  "currentVersionLabel": "当前版本：{version}",
-  "@currentVersionLabel": {
-    "placeholders": {
-      "version": {}
-    }
-  },
-  "latestVersionLabel": "最新版本：{version}",
-  "@latestVersionLabel": {
-    "placeholders": {
-      "version": {}
-    }
-  },
   "laterAction": "稍后再说",
   "refreshAction": "刷新",
   "updateNowAction": "立即更新",

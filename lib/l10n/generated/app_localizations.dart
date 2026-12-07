@@ -128,12 +128,6 @@ abstract class AppLocalizations {
   /// **'Home'**
   String get home;
 
-  /// No description provided for @signInTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Sign in'**
-  String get signInTitle;
-
   /// No description provided for @registerTitle.
   ///
   /// In en, this message translates to:
@@ -416,12 +410,6 @@ abstract class AppLocalizations {
   /// **'Guest'**
   String get guestUser;
 
-  /// No description provided for @platformLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Platform'**
-  String get platformLabel;
-
   /// No description provided for @featureFlags.
   ///
   /// In en, this message translates to:
@@ -463,18 +451,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Current'**
   String get currentVersionShortLabel;
-
-  /// No description provided for @currentVersionLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Current: {version}'**
-  String currentVersionLabel(Object version);
-
-  /// No description provided for @latestVersionLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Latest: {version}'**
-  String latestVersionLabel(Object version);
 
   /// No description provided for @laterAction.
   ///

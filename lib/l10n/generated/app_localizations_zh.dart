@@ -24,9 +24,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get home => '首页';
 
   @override
-  String get signInTitle => '登录';
-
-  @override
   String get registerTitle => '创建账号';
 
   @override
@@ -168,9 +165,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get guestUser => '访客';
 
   @override
-  String get platformLabel => '平台';
-
-  @override
   String get featureFlags => '功能开关';
 
   @override
@@ -190,16 +184,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get currentVersionShortLabel => '当前版本';
-
-  @override
-  String currentVersionLabel(Object version) {
-    return '当前版本：$version';
-  }
-
-  @override
-  String latestVersionLabel(Object version) {
-    return '最新版本：$version';
-  }
 
   @override
   String get laterAction => '稍后再说';

@@ -24,9 +24,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get home => 'Home';
 
   @override
-  String get signInTitle => 'Sign in';
-
-  @override
   String get registerTitle => 'Create account';
 
   @override
@@ -168,9 +165,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get guestUser => 'Guest';
 
   @override
-  String get platformLabel => 'Platform';
-
-  @override
   String get featureFlags => 'Feature Flags';
 
   @override
@@ -191,16 +185,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get currentVersionShortLabel => 'Current';
-
-  @override
-  String currentVersionLabel(Object version) {
-    return 'Current: $version';
-  }
-
-  @override
-  String latestVersionLabel(Object version) {
-    return 'Latest: $version';
-  }
 
   @override
   String get laterAction => 'Later';

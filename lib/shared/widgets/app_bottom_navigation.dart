@@ -40,7 +40,6 @@ class AppBottomNavigation extends StatelessWidget {
       settings: glass.barSettings,
       // 仅保留按压缩放，关闭触摸方向性彩色光晕。
       interactionBehavior: GlassInteractionBehavior.scaleOnly,
-      interactionGlowColor: Colors.transparent,
       glowOpacity: 0,
       glowBlurRadius: 0,
       glowSpreadRadius: 0,

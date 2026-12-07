@@ -27,6 +27,4 @@ extension AppThemeBuildContext on BuildContext {
             ? AppGradients.dark
             : AppGradients.light);
   }
-
-  bool get isDarkMode => Theme.of(this).brightness == Brightness.dark;
 }

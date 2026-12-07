@@ -5,7 +5,6 @@
   "register": "Register",
   "settings": "Settings",
   "home": "Home",
-  "signInTitle": "Sign in",
   "registerTitle": "Create account",
   "emailLabel": "Email",
   "mobileLabel": "Mobile",
@@ -53,7 +52,6 @@
   "englishOption": "English",
   "userLabel": "User",
   "guestUser": "Guest",
-  "platformLabel": "Platform",
   "featureFlags": "Feature Flags",
   "requiredUpdateTitle": "Required update",
   "updateAvailableTitle": "Update available",
@@ -61,18 +59,6 @@
   "updateContentTitle": "What's new",
   "latestVersionShortLabel": "Latest",
   "currentVersionShortLabel": "Current",
-  "currentVersionLabel": "Current: {version}",
-  "@currentVersionLabel": {
-    "placeholders": {
-      "version": {}
-    }
-  },
-  "latestVersionLabel": "Latest: {version}",
-  "@latestVersionLabel": {
-    "placeholders": {
-      "version": {}
-    }
-  },
   "laterAction": "Later",
   "refreshAction": "Refresh",
   "updateNowAction": "Update now",

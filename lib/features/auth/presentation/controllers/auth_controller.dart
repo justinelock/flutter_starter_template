@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../data/repositories/auth_repository_impl.dart';
@@ -75,12 +73,7 @@ final currentUserProvider = Provider<User?>(
 /// 负责处理所有的身份验证业务逻辑，并根据结果更新 [AuthState]。
 class AuthController extends Notifier<AuthState> {
   @override
-  AuthState build() {
-    // 【启动策略】：应用启动时自动尝试从本地存储恢复登录状态。
-    // 使用 unawaited 因为 build 方法必须同步返回初始状态，恢复操作在后台异步进行。
-    unawaited(restore());
-    return const AuthState.unknown();
-  }
+  AuthState build() => const AuthState.unknown();
 
   /// 恢复用户状态
   /// 
@@ -107,44 +100,32 @@ class AuthController extends Notifier<AuthState> {
   /// [password] 用户输入的密码
   /// 
   /// 返回 bool 值表示 UI 是否应继续后续跳转逻辑。
-  Future<bool> login(String email, String password) async {
-    // 1. 设置加载状态，驱动 UI 显示进度条。
-    state = state.copyWith(loading: true);
-    
-    try {
-      // 2. 调用 Repository 层执行网络请求。
-      final user = await ref
+  Future<bool> login(String email, String password) {
+    return _authenticate(
+      () => ref
           .read(authRepositoryProvider)
-          .login(email: email, password: password);
-          
-      // 3. 登录成功，更新为已认证状态，并携带用户信息。
-      state = AuthState(status: AuthStatus.authenticated, user: user);
-      return true;
-    } on RepositoryFailure catch (error) {
-      // 4. 登录失败，更新为未认证状态，并向 UI 提供错误反馈。
-      state = AuthState(
-        status: AuthStatus.unauthenticated,
-        errorMessage: error.failure.message,
-      );
-      return false;
-    }
+          .login(email: email, password: password),
+    );
   }
 
-  /// 执行注册逻辑
-  /// 
-  /// 参数与 login 类似，但在 Repository 层会分发到注册接口。
   Future<bool> register({
     required String email,
     required String password,
     String? displayName,
-  }) async {
-    state = state.copyWith(loading: true);
-    try {
-      final user = await ref.read(authRepositoryProvider).register(
+  }) {
+    return _authenticate(
+      () => ref.read(authRepositoryProvider).register(
             email: email,
             password: password,
             displayName: displayName,
-          );
+          ),
+    );
+  }
+
+  Future<bool> _authenticate(Future<User> Function() action) async {
+    state = state.copyWith(loading: true);
+    try {
+      final user = await action();
       state = AuthState(status: AuthStatus.authenticated, user: user);
       return true;
     } on RepositoryFailure catch (error) {

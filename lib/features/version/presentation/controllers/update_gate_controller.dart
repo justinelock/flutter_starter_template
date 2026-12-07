@@ -17,8 +17,6 @@ class UpdateGateState {
   const UpdateGateState.pending(VersionInfo info) : this._(info: info);
 
   final VersionInfo? info;
-
-  bool get hasPendingUpdate => info != null;
 }
 
 class UpdateGateController extends Notifier<UpdateGateState> {

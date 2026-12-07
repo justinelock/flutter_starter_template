@@ -1,10 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
-
 import '../../../../app/environment/env_provider.dart';
 import '../../../../app/localization/l10n_extensions.dart';
-import '../../../../app/router/app_routes.dart';
 import '../../../../app/router/main_tab_navigation.dart';
 import '../../../../core/constants/app_svg_assets.dart';
 import '../../../../core/messaging/app_messenger.dart';
@@ -165,17 +162,11 @@ class SettingsPage extends ConsumerWidget {
                     // 1. 清理 Session 和 Token。
                     await ref.read(settingsControllerProvider).logout();
 
-                    // 2. 跳转回登录页。由于 routerProvider 监听了 Auth 状态，
-                    // 此处即使不调用 go，路由守卫也会自动将用户踢回登录页，
-                    // 但显式调用 go 可以确保路径切换的即时感。
                     if (context.mounted) {
-                      ref
-                          .read(appMessengerProvider)
-                          .show(
+                      ref.read(appMessengerProvider).show(
                             l10n.logoutSuccess,
                             type: AppSnackBarType.success,
                           );
-                      context.go(AppRoutes.login);
                     }
                   },
                 ),

@@ -56,9 +56,6 @@ class AppGlassButton extends StatelessWidget {
       shape: lg.LiquidRoundedSuperellipse(
         borderRadius: AppRadius.capsule(height),
       ),
-      glowColor: Colors.transparent,
-      glowOpacity: 0,
-      glowBlurRadius: 0,
       settings: glass.surfaceSettings,
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,

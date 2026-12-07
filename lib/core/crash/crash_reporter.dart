@@ -1,14 +1,4 @@
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-
-import '../../app/environment/env_provider.dart';
 import '../logging/app_logger.dart';
-
-final crashReporterProvider = Provider<CrashReporter>(
-  (ref) => ref.watch(featureFlagsProvider).enableCrashReport
-      ? RemoteCrashReporter(ref.watch(appLoggerProvider))
-      : NoopCrashReporter(),
-  name: 'crashReporterProvider',
-);
 
 abstract interface class CrashReporter {
   Future<void> recordError(

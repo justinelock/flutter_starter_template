@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:logger/logger.dart';
 
+import '../../app/environment/env_config.dart';
 import '../../app/environment/env_provider.dart';
 import 'log_sanitizer.dart';
 
@@ -32,8 +33,13 @@ class AppLogger {
     : _logger = Logger(printer: PrettyPrinter(methodCount: 0));
 
   /// 静态工厂方法，用于在应用启动早期（Provider 未就绪时）提供基础日志能力。
-  factory AppLogger.fromEnvironment() =>
-      AppLogger(enableVerbose: true, prodMode: false);
+  factory AppLogger.fromEnvironment() {
+    final env = EnvConfig.current();
+    return AppLogger(
+      enableVerbose: env.enableVerboseLog,
+      prodMode: env.environment.isProd,
+    );
+  }
 
   final bool enableVerbose;
   final bool prodMode;

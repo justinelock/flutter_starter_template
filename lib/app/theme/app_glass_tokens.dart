@@ -150,10 +150,13 @@ class AppGlassTokens extends ThemeExtension<AppGlassTokens> {
     glassDisabledOpacity: 0.36,
   );
 
+  /// LiquidGlassSettings 的 blur 与设计 token 的 sigma 不是同一单位。
+  static const _settingsBlurDivisor = 5;
+
   /// 页面级玻璃：中等模糊，关闭按压/拖拽时的着色光晕（glowIntensity）。
   LiquidGlassSettings get pageSettings => LiquidGlassSettings(
     thickness: GlassDefaults.thickness,
-    blur: blurMedium / 5,
+    blur: blurMedium / _settingsBlurDivisor,
     refractiveIndex: GlassDefaults.refractiveIndex,
     lightIntensity: GlassDefaults.lightIntensity,
     chromaticAberration: 0,
@@ -164,7 +167,7 @@ class AppGlassTokens extends ThemeExtension<AppGlassTokens> {
   /// 卡片 / 表单级玻璃：较小模糊，无彩色光晕。
   LiquidGlassSettings get surfaceSettings => LiquidGlassSettings(
     thickness: 24,
-    blur: blurSmall / 5,
+    blur: blurSmall / _settingsBlurDivisor,
     refractiveIndex: 1.15,
     glowIntensity: 0,
     glassColor: glassBackground,
@@ -173,7 +176,7 @@ class AppGlassTokens extends ThemeExtension<AppGlassTokens> {
   /// 底栏 [GlassTabBar]：保留形变反馈，关闭触摸方向性彩色光晕。
   LiquidGlassSettings get barSettings => LiquidGlassSettings(
     thickness: 24,
-    blur: blurMedium / 5,
+    blur: blurMedium / _settingsBlurDivisor,
     refractiveIndex: 1.15,
     glowIntensity: 0,
     glassColor: glassBackgroundStrong,

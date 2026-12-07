@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_starter_template/l10n/generated/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../app/design/app_spacing.dart';
@@ -15,6 +14,7 @@ import '../../../../core/widgets/glass_card.dart';
 import '../../../../core/widgets/glass_scaffold.dart';
 import '../../../../shared/widgets/app_logo.dart';
 import '../../../../shared/widgets/page_container.dart';
+import '../auth_error_text.dart';
 import '../controllers/auth_controller.dart';
 import '../widgets/auth_submit_button.dart';
 import '../widgets/auth_text_field.dart';
@@ -86,7 +86,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                             final error = Validators.email(value ?? '');
                             return error == null
                                 ? null
-                                : _localizedAuthError(error, l10n);
+                                : localizedAuthError(error, l10n);
                           },
                         ),
                         const SizedBox(height: AppSpacing.md),
@@ -98,13 +98,13 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                             final error = Validators.password(value ?? '');
                             return error == null
                                 ? null
-                                : _localizedAuthError(error, l10n);
+                                : localizedAuthError(error, l10n);
                           },
                         ),
                         if (auth.errorMessage != null) ...[
                           const SizedBox(height: AppSpacing.sm),
                           Text(
-                            _localizedAuthError(auth.errorMessage!, l10n),
+                            localizedAuthError(auth.errorMessage!, l10n),
                             textAlign: TextAlign.center,
                             style: context.typography.errorText,
                           ),
@@ -131,15 +131,4 @@ class _LoginPageState extends ConsumerState<LoginPage> {
       ),
     );
   }
-}
-
-String _localizedAuthError(String message, AppLocalizations l10n) {
-  if (message == 'Email is required') return l10n.emailRequired;
-  if (message == 'Enter a valid email') return l10n.emailInvalid;
-  if (message == 'Password is required') return l10n.passwordRequired;
-  if (message == 'Password must be at least 6 characters') {
-    return l10n.passwordMinLength;
-  }
-  if (message == 'Invalid credentials') return l10n.invalidCredentials;
-  return l10n.genericError;
 }

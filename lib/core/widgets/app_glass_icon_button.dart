@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart' as lg;
 
 import '../../app/design/app_radius.dart';
@@ -23,7 +23,6 @@ class AppGlassIconButton extends StatelessWidget {
       onPressed: onPressed,
       shape: shape,
       borderRadius: AppRadius.button,
-      glowColor: Colors.transparent,
     );
   }
 }

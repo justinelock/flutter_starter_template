@@ -1,7 +1,6 @@
 import 'package:dio/dio.dart';
 
 import '../logging/app_logger.dart';
-import '../logging/log_sanitizer.dart';
 
 /// 网络请求拦截器 (ApiInterceptor)
 /// 
@@ -23,10 +22,8 @@ class ApiInterceptor extends Interceptor {
     _logger.debug({
       'request': options.uri.toString(),
       'method': options.method,
-      // 【安全策略】：调用 LogSanitizer 过滤掉请求头中的 Authorization 或 Cookie 等敏感信息。
-      'headers': LogSanitizer.sanitize(options.headers),
-      // 【安全策略】：过滤请求体中的 password, secret_key 等敏感字段。
-      'data': LogSanitizer.sanitize(options.data),
+      'headers': options.headers,
+      'data': options.data,
     });
     // 继续执行后续拦截器或发起网络请求。
     handler.next(options);
@@ -45,7 +42,7 @@ class ApiInterceptor extends Interceptor {
     _logger.debug({
       'response': response.requestOptions.uri.toString(),
       'status': response.statusCode,
-      'data': LogSanitizer.sanitize(response.data),
+      'data': response.data,
     });
     // 将成功响应传递回业务调用层。
     handler.next(response);

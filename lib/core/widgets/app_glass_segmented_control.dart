@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart' as lg;
 
 import '../../app/design/app_radius.dart';
@@ -24,8 +24,6 @@ class AppGlassSegmentedControl extends StatelessWidget {
       onSegmentSelected: onSegmentSelected,
       borderRadius: AppRadius.control,
       interactionBehavior: lg.GlassInteractionBehavior.scaleOnly,
-      glowColor: Colors.transparent,
-      glowRadius: 0,
     );
   }
 }

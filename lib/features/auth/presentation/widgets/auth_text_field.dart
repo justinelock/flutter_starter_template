@@ -39,7 +39,6 @@ class AuthTextField extends StatelessWidget {
                 onChanged: field.didChange,
                 settings: glass.surfaceSettings,
                 interactionBehavior: GlassInteractionBehavior.scaleOnly,
-                glowColor: Colors.transparent,
               )
             : GlassTextField(
                 controller: controller,
@@ -50,7 +49,6 @@ class AuthTextField extends StatelessWidget {
                 onChanged: field.didChange,
                 settings: glass.surfaceSettings,
                 interactionBehavior: GlassInteractionBehavior.scaleOnly,
-                glowColor: Colors.transparent,
               );
 
         return Column(
