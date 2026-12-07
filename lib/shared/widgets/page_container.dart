@@ -14,6 +14,7 @@ class PageContainer extends StatelessWidget {
   const PageContainer({
     required this.child,
     this.maxWidth = AppBreakpoints.desktopContentMaxWidth,
+    this.padding = const EdgeInsets.all(AppSpacing.page),
     super.key,
   });
 
@@ -22,6 +23,8 @@ class PageContainer extends StatelessWidget {
   
   /// 最大宽度限制
   final double maxWidth;
+
+  final EdgeInsetsGeometry padding;
 
   @override
   Widget build(BuildContext context) {
@@ -32,7 +35,7 @@ class PageContainer extends StatelessWidget {
         constraints: BoxConstraints(maxWidth: maxWidth),
         child: Padding(
           // 统一应用全局页面边距，确保视觉一致性。
-          padding: const EdgeInsets.all(AppSpacing.page),
+          padding: padding,
           child: child,
         ),
       ),

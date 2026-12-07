@@ -13,6 +13,9 @@ class AuthTextField extends StatelessWidget {
     this.obscureText = false,
     this.keyboardType,
     this.validator,
+    this.autofillHints,
+    this.textInputAction,
+    this.onSubmitted,
     super.key,
   });
 
@@ -21,6 +24,9 @@ class AuthTextField extends StatelessWidget {
   final bool obscureText;
   final TextInputType? keyboardType;
   final String? Function(String?)? validator;
+  final Iterable<String>? autofillHints;
+  final TextInputAction? textInputAction;
+  final ValueChanged<String>? onSubmitted;
 
   @override
   Widget build(BuildContext context) {
@@ -28,6 +34,7 @@ class AuthTextField extends StatelessWidget {
     final typography = context.typography;
 
     return FormField<String>(
+      initialValue: controller.text,
       validator: validator,
       builder: (field) {
         final input = obscureText
@@ -37,6 +44,9 @@ class AuthTextField extends StatelessWidget {
                 placeholderStyle: typography.inputPlaceholder,
                 textStyle: typography.inputText,
                 onChanged: field.didChange,
+                onSubmitted: onSubmitted,
+                textInputAction: textInputAction,
+                autofillHints: autofillHints,
                 settings: glass.surfaceSettings,
                 interactionBehavior: GlassInteractionBehavior.scaleOnly,
               )
@@ -46,6 +56,9 @@ class AuthTextField extends StatelessWidget {
                 placeholderStyle: typography.inputPlaceholder,
                 textStyle: typography.inputText,
                 keyboardType: keyboardType ?? TextInputType.text,
+                textInputAction: textInputAction,
+                autofillHints: autofillHints,
+                onSubmitted: onSubmitted,
                 onChanged: field.didChange,
                 settings: glass.surfaceSettings,
                 interactionBehavior: GlassInteractionBehavior.scaleOnly,

@@ -39,6 +39,8 @@ class AppGlassScaffold extends StatelessWidget {
         body: body,
         appBar: appBar,
         bottomBar: bottomNavigationBar,
+        // 页面画到状态栏后面，导航栏底色才能铺进状态栏。
+        edgeToEdge: true,
       ),
     );
   }

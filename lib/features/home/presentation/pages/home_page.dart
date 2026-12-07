@@ -35,7 +35,14 @@ class HomePage extends ConsumerWidget {
         ],
       ),
       body: PageContainer(
+        padding: const EdgeInsets.fromLTRB(
+          AppSpacing.page,
+          0,
+          AppSpacing.page,
+          AppSpacing.page,
+        ),
         child: ListView(
+          padding: EdgeInsets.zero,
           children: [
             Text(l10n.homeWelcomeTitle, style: typography.pageTitle),
             const SizedBox(height: AppSpacing.sm),

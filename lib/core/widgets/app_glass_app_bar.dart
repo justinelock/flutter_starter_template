@@ -14,6 +14,7 @@ class AppGlassAppBar extends StatelessWidget implements PreferredSizeWidget {
   final Widget? leading;
   final List<Widget>? actions;
 
+  /// 与 [lg.GlassAppBar] 默认工具栏一致，对齐 iOS 26 / iOS 27 的 44。
   @override
   Size get preferredSize => const Size.fromHeight(44);
 

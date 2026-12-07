@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../../app/design/app_spacing.dart';
 import '../../../../app/environment/env_provider.dart';
 import '../../../../app/localization/l10n_extensions.dart';
 import '../../../../app/router/main_tab_navigation.dart';
@@ -51,7 +52,14 @@ class SettingsPage extends ConsumerWidget {
       ),
       body: PageContainer(
         maxWidth: 760, // 限制最大宽度，确保在大屏或 Web 端具有良好的可阅读性。
+        padding: const EdgeInsets.fromLTRB(
+          AppSpacing.page,
+          0,
+          AppSpacing.page,
+          AppSpacing.page,
+        ),
         child: ListView(
+          padding: EdgeInsets.zero,
           children: [
             // 主题设置区域
             SettingsSection(

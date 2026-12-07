@@ -21,9 +21,14 @@ class AppTabPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return lg.GlassScaffold(
       backgroundColor: context.colorScheme.surface.withValues(alpha: 0),
-      body: body,
+      // 脚手架已经把正文顶到导航栏下方，ListView 不要再加一次状态栏间距。
+      body: MediaQuery.removePadding(
+        context: context,
+        removeTop: true,
+        child: body,
+      ),
       appBar: appBar,
-      // 顶/底边缘淡化由 Shell 级脚手架统一处理。
+      extendBody: false,
       edgeFade: false,
     );
   }

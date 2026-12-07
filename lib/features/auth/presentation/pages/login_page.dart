@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../app/design/app_spacing.dart';
+import '../../../../app/environment/env_provider.dart';
 import '../../../../app/localization/l10n_extensions.dart';
 import '../../../../app/router/app_routes.dart';
 import '../../../../app/theme/theme_extensions.dart';
@@ -32,6 +34,20 @@ class _LoginPageState extends ConsumerState<LoginPage> {
   final _password = TextEditingController();
 
   @override
+  void initState() {
+    super.initState();
+    // mock 登录接受任意合法邮箱；预填文档里的演示账号，避免每次手输。
+    if (ref.read(envConfigProvider).enableMock) {
+      _email.text = 'demo@example.com';
+      _password.text = '123456';
+    }
+    // 带 autofillHints 的输入框在 Android 上会被系统自动聚焦并弹出键盘。
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) FocusManager.instance.primaryFocus?.unfocus();
+    });
+  }
+
+  @override
   void dispose() {
     _email.dispose();
     _password.dispose();
@@ -45,6 +61,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
         .read(authControllerProvider.notifier)
         .login(_email.text.trim(), _password.text);
     if (!mounted) return;
+    TextInput.finishAutofillContext(shouldSave: success);
 
     ref.read(appMessengerProvider).show(
           success ? context.l10n.loginSuccess : context.l10n.loginFailed,
@@ -75,6 +92,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                 AppGlassCard(
                   child: Form(
                     key: _formKey,
+                    child: AutofillGroup(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
@@ -82,6 +100,8 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                           controller: _email,
                           label: l10n.emailLabel,
                           keyboardType: TextInputType.emailAddress,
+                          autofillHints: const [AutofillHints.email],
+                          textInputAction: TextInputAction.next,
                           validator: (value) {
                             final error = Validators.email(value ?? '');
                             return error == null
@@ -94,6 +114,9 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                           controller: _password,
                           label: l10n.passwordLabel,
                           obscureText: true,
+                          autofillHints: const [AutofillHints.password],
+                          textInputAction: TextInputAction.done,
+                          onSubmitted: (_) => _submit(),
                           validator: (value) {
                             final error = Validators.password(value ?? '');
                             return error == null
@@ -121,6 +144,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                           child: Text(l10n.createAccountAction),
                         ),
                       ],
+                    ),
                     ),
                   ),
                 ),
