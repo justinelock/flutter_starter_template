@@ -49,7 +49,7 @@ class StarterApp extends ConsumerWidget {
         theme: AppTheme.light(context),
         darkTheme: AppTheme.dark(context),
         themeMode: themeMode,
-        
+
         // 国际化配置：
         locale: locale,
         localizationsDelegates: const [
