@@ -7,15 +7,9 @@ alwaysApply: true
 
 ## 用户可见文案
 
-- 所有用户可见文案必须通过 `LocaleKeys` 国际化访问，禁止在 Widget、Controller、Service、Dialog、SnackBar、Toast、错误提示、按钮、标题、表单校验提示中硬编码中文。
+- 所有用户可见文案必须通过 `context.l10n` 访问，禁止在 Widget、Controller、Service、Dialog、SnackBar、Toast、错误提示、按钮、标题、表单校验提示中硬编码中文。`LocaleKeys` 在本仓不存在。
 - 新增文案时，必须同步维护对应的国际化资源，并确保中文和英文都有可用条目。
 - 如果临时调试文案不会展示给最终用户，也需要明确限制在 debug-only 分支中，不能进入生产可见路径。
-
-## 圆角（iOS 27）
-
-- 所有 UI 圆角必须来自 `lib/app/design/app_radius.dart` 的语义 token，禁止在 Widget 内硬编码圆角数值。
-- 新增玻璃组件时优先封装为 `AppGlass*`（如 `AppGlassCard`、`AppGlassButton`），在封装层传入对应 `AppRadius` 常量。
-- 圆角取值对齐 iOS 27 / `liquid_glass_widgets` 默认值：输入 10、列表/按钮 12、分段/容器 16、卡片 20、Tab 32、主操作按钮用 `AppRadius.capsule(height)`。
 
 ## 圆角（iOS 27）
 

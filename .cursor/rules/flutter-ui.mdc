@@ -1,0 +1,14 @@
+---
+description: 页面沿用现有 Feature 分层、路由和设计 token，不在 Widget 里直接调 dio
+alwaysApply: true
+---
+
+# Flutter 页面
+
+1. 新页面放在 `lib/features/<name>/`，路由加在 `lib/app/router/app_routes.dart` 和 `app_router.dart`。不要在页面里再做一套导航或权限。
+2. Widget 只调 Controller。请求停在 Service，错误映射停在 Repository。页面之间不互相 import。两个页面都要用的组件才抽到 `lib/shared` 或 `lib/core/widgets`。
+3. 用户可见文案走 `context.l10n`（`lib/app/localization/l10n_extensions.dart`）。中英文 ARB 一起加。不要写 `LocaleKeys`，仓库里没有这个符号。
+4. 圆角只用 `lib/app/design/app_radius.dart`。颜色和字号用 `lib/app/theme` 里已有 token。缺 token 就先加 token，不在页面里写死色值或字号。玻璃组件优先用已有的 `AppGlass*`。
+5. 不为了页面好写去改接口字段形状。
+
+新功能优先 `bash scripts/create_feature.sh <name>`，再手工注册路由。

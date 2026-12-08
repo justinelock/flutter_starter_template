@@ -1,0 +1,12 @@
+---
+description: 默认不读构建产物、依赖缓存、日志和整包测试转储
+alwaysApply: true
+---
+
+# 不读垃圾路径
+
+默认不扫描：`build/`、`.dart_tool/`、`ios/Pods/`、`android/.gradle/`、`coverage/`、`*.lock` 的大段内容、`*.log`、`*.map`、整目录的 `test/` 输出转储。
+
+例外：用户点名的单个文件。改测试时只读对应测试源文件。`pubspec.yaml` 可以读。`pubspec.lock` 只在查某一个版本冲突时按行搜。
+
+和 `.cursorignore` 冲突时，更严的那条生效。
