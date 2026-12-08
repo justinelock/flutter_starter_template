@@ -33,8 +33,8 @@ bash scripts/create_feature.sh feedback
 2.  **[定义模型]**：生成 `feedback_model.dart`，包含详细注释和 `fromJson`/`toJson`。
 3.  **[写 Service]**：生成 `feedback_service.dart` 及其远程实现，默认注入 `ApiClient`。
 4.  **[写 Repository]**：生成 `feedback_repository_impl.dart` 并自动配置 `feedbackRepositoryProvider`。
-5.  **[写 Controller]**：生成基于 **Riverpod 3** 的 `feedback_controller.dart`，预置了 Loading 和 Error 处理。
-6.  **[写 UI]**：生成 `feedback_page.dart`，已集成项目全局的 `AppGlassAppBar` 和 `PageContainer`。
+5.  **[写 Controller]**：生成 `feedback_controller.dart`。类是 `FeedbackController`，继承 `AsyncNotifier<void>`，Provider 是 `AsyncNotifierProvider`。
+6.  **[写 UI]**：生成 `feedback_page.dart`。页面用 `AppGlassScaffold`（`lib/core/widgets/glass_scaffold.dart`）、`AppGlassAppBar` 和 `PageContainer`。
 
 ---
 

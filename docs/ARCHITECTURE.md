@@ -27,11 +27,11 @@ Fork 后请配合 [TEMPLATE_CHECKLIST.md](./TEMPLATE_CHECKLIST.md) 替换包名�
 |------|------|------|
 | 语言 / SDK | Dart ^3.12、Flutter Stable | 全平台目标 |
 | 状态管理 | `flutter_riverpod` ^3.3 | 手写 `NotifierProvider`，无强制代码生成 |
-| 路由 | `go_router` ^17 | 声明式路由 + `redirect` 守卫 |
+| 路由 | `go_router` ^18.1.5 | 声明式路由 + `redirect` 守卫 |
 | 网络 | `dio` ^5 | 封装为 `ApiClient` |
 | 本地存储 | `shared_preferences` + `flutter_secure_storage` | 普通配置 vs Token |
 | 国际化 | `flutter_localizations` + ARB | `context.l10n` |
-| UI 玻璃效果 | `liquid_glass_widgets` ^0.19 | `AppGlass*` 封装层 |
+| UI 玻璃效果 | `liquid_glass_widgets` ^1.25.3 | `AppGlass*` 封装层 |
 | 图标 | `flutter_svg` + `cupertino_icons` | SVG 资源集中管理 |
 | 日志 | `logger` | 环境感知 + 脱敏 |
 | 测试 | `flutter_test` + `mocktail` | 单元 / Widget / 集成测试 |
@@ -170,7 +170,7 @@ flowchart TB
 1. `LoginPage` 校验表单 → `authControllerProvider.notifier.login(email, password)`
 2. `AuthController` 设 `loading` → `authRepositoryProvider.login(...)`
 3. `AuthRepositoryImpl` 调用 `AuthService`（Mock 或 Remote）
-4. 成功：Token 写入 `SecureStorage`，邮箱写入 `SharedPreferences`
+4. 成功：Token 写入 `SecureStorageService`（`lib/core/storage/secure_storage_service.dart`），邮箱写入 `SharedPreferences`
 5. `AuthController` 更新为 `AuthStatus.authenticated`
 6. `go_router` 的 `redirect` 发现已登录 → 跳转 `/home`
 
@@ -370,8 +370,8 @@ flutter run --dart-define=APP_ENV=prod
 ### 9.1 设计基准
 
 - 移动端 Compact 以 **iPhone 17 Pro** 逻辑宽约 **402px** 为 1x
-- 详细色值与玻璃参数：`docs/iphone_17_pro_ui_theme.md`
-- 排版 Token 与缩放：`docs/ios_font.md`
+- 详细色值与玻璃参数：`IPHONE_17_PRO_UI_THEME.md`
+- 排版 Token 与缩放：`IOS_FONT.md`
 
 ### 9.2 Token 层次
 
@@ -410,7 +410,7 @@ features/.../pages   # 业务页面（禁止硬编码圆角/字号）
 - 第三方：`liquid_glass_widgets`
 - 全局主题：`lib/app/theme/app_glass_theme.dart`（在 `main.dart` 注入）
 - 封装组件：`AppGlassScaffold`、`AppGlassCard`、`AppGlassButton` 等
-- 交互：默认关闭彩色光晕（`glowColor: transparent`）
+- 交互：默认关闭彩色光晕（`lib/app/theme/app_glass_theme.dart` 里 `GlassThemeVariant(glowColors: _noGlow)`）
 
 ---
 
@@ -540,9 +540,9 @@ CI（`.github/workflows/flutter_ci.yml`）：format → analyze → test → web
 |------|------|
 | [GETTING_STARTED.md](./GETTING_STARTED.md) | 新手跑通项目、改第一个功能 |
 | [TEMPLATE_CHECKLIST.md](./TEMPLATE_CHECKLIST.md) | Fork 后必改项 |
-| [iphone_17_pro_ui_theme.md](./iphone_17_pro_ui_theme.md) | 主题色与玻璃规格 |
-| [ios_font.md](./ios_font.md) | 排版与字号 Token |
-| [riverpod3_flutter.md](./riverpod3_flutter.md) | Riverpod 3 参考长文 |
+| [iphone_17_pro_ui_theme.md](IPHONE_17_PRO_UI_THEME.md) | 主题色与玻璃规格 |
+| [ios_font.md](IOS_FONT.md) | 排版与字号 Token |
+| [riverpod3_flutter.md](RIVERPOD3_FLUTTER.md) | Riverpod 3 参考长文 |
 | [README.md](../README.md) | 命令速查与英文概要 |
 
 ---

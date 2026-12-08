@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// Material 3 [ColorScheme]，色值对齐 `docs/iphone_17_pro_ui_theme.md` 二、颜色基准。
+/// Material 3 [ColorScheme]，色值对齐 `docs/IPHONE_17_PRO_UI_THEME.md` 二、颜色基准。
 class AppColorSchemes {
   const AppColorSchemes._();
 

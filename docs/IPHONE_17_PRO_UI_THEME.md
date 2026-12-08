@@ -1,10 +1,10 @@
-你是一名同时精通 iOS 26 Liquid Glass、Apple Human Interface Guidelines、Flutter Material 3、Riverpod 3、glassmorphism 和设计系统工程化的专家。
+你是一名同时精通 iOS 27 Liquid Glass、Apple Human Interface Guidelines、Flutter Material 3、Riverpod 3、glassmorphism 和设计系统工程化的专家。
 
 请为我生成一套以 iPhone 17 Pro 为基准的移动端 Flutter App 主题模板和颜色系统。
 
 目标：
 - 设备基准：iPhone 17 Pro，6.3-inch OLED，2622 × 1206，460 ppi
-- 视觉风格：iOS 26 Liquid Glass + glassmorphism + Material 3
+- 视觉风格：iOS 27 Liquid Glass + glassmorphism + Material 3
 - 技术栈：Flutter、Material 3、Riverpod 3
 - 支持：Light Theme、Dark Theme、System Theme
 - 输出必须适合真实生产项目，而不是 Demo
@@ -101,7 +101,7 @@ blurLarge 40
 - 再给 Riverpod 集成方式
 - 最后给组件使用示例
 
-请确保代码完整、命名清晰、可复制运行，并且整体视觉接近 iOS 26 Liquid Glass，而不是普通半透明卡片。
+请确保代码完整、命名清晰、可复制运行，并且整体视觉接近 iOS 27 Liquid Glass，而不是普通半透明卡片。
 
 额外建议：颜色策略
 这套配色的核心是 “深背景 + 高通透玻璃 + 柔和高亮色”。不要把 Liquid Glass 简单理解成 opacity: 0.3 的白色卡片，它至少应该由 背景模糊、半透明填充、细描边、内高光、外阴影、内容色彩反射 六部分组成。

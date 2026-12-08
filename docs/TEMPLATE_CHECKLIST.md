@@ -69,7 +69,7 @@ flutter run --dart-define=APP_ENV=debug
 return ExampleBackendAuthService(ref.watch(apiClientProvider));
 ```
 
-并视需要改登录/注册页面字段（仍须走 `LocaleKeys` / `context.l10n`）。
+并视需要改登录/注册页面字段（仍须走 `context.l10n`，定义在 `lib/app/localization/l10n_extensions.dart`）。
 
 ### 3.3 Token 与拦截器（建议）
 
@@ -109,8 +109,8 @@ return ExampleBackendAuthService(ref.watch(apiClientProvider));
 |----|------|
 | 色板 | `lib/app/theme/app_color_schemes.dart`、`app_color_tokens.dart` |
 | 玻璃参数 | `lib/app/theme/app_glass_tokens.dart` |
-| 排版 | `lib/app/theme/app_typography_tokens.dart`（参见 `docs/ios_font.md`） |
-| 设计规格 | `docs/iphone_17_pro_ui_theme.md` |
+| 排版 | `lib/app/theme/app_typography_tokens.dart`（参见 `IOS_FONT.md`） |
+| 设计规格 | `IPHONE_17_PRO_UI_THEME.md` |
 
 ---
 
@@ -140,7 +140,7 @@ return ExampleBackendAuthService(ref.watch(apiClientProvider));
 ## 9. 安全与密钥（必做）
 
 - **不要**提交：`.env`、证书、keystore、API Key、内网 IP
-- CI 密钥：GitHub Secrets（见 `.github/workflows/flutter_ci.yml`）
+- `.github/workflows/flutter_ci.yml` 不读取 GitHub Secrets。步骤是 `pub get`、`dart format`、`flutter analyze`、`flutter test`、`flutter build web --dart-define=APP_ENV=prod`。
 - Web Secure Storage：配合 CSP、短效 Token、刷新轮换（见 README）
 
 ---
@@ -182,6 +182,6 @@ flutter test
 - [README](../README.md) — 架构与开发命令
 - [新手指引](./GETTING_STARTED.md) — 跑通项目、第一个改动
 - [项目框架介绍](./ARCHITECTURE.md) — 分层、路由、设计系统详解
-- [docs/ios_font.md](./ios_font.md) — 排版规格
-- [docs/iphone_17_pro_ui_theme.md](./iphone_17_pro_ui_theme.md) — 主题色与玻璃规格
-- [docs/riverpod3_flutter.md](./riverpod3_flutter.md) — Riverpod 3 参考
+- [docs/ios_font.md](IOS_FONT.md) — 排版规格
+- [docs/iphone_17_pro_ui_theme.md](IPHONE_17_PRO_UI_THEME.md) — 主题色与玻璃规格
+- [docs/riverpod3_flutter.md](RIVERPOD3_FLUTTER.md) — Riverpod 3 参考

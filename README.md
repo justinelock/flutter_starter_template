@@ -85,9 +85,9 @@ Default remote auth uses email/password JSON (`RemoteAuthService`). For mobile-I
 | [docs/GETTING_STARTED.md](docs/GETTING_STARTED.md) | 新手指引（中文） |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | 项目框架介绍（中文） |
 | [docs/TEMPLATE_CHECKLIST.md](docs/TEMPLATE_CHECKLIST.md) | Fork 后必改清单 |
-| [docs/iphone_17_pro_ui_theme.md](docs/iphone_17_pro_ui_theme.md) | UI 主题规格 |
-| [docs/ios_font.md](docs/ios_font.md) | 排版规格 |
-| [docs/riverpod3_flutter.md](docs/riverpod3_flutter.md) | Riverpod 3 参考 |
+| [docs/iphone_17_pro_ui_theme.md](docs/IPHONE_17_PRO_UI_THEME.md) | UI 主题规格 |
+| [docs/ios_font.md](docs/IOS_FONT.md) | 排版规格 |
+| [docs/riverpod3_flutter.md](docs/RIVERPOD3_FLUTTER.md) | Riverpod 3 参考 |
 
 ## CI/CD
 

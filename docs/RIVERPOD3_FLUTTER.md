@@ -1308,7 +1308,7 @@ http://192.168.254.127:8091/api/v1/app/branding
 Response Text: {"code":0,"msg":"success","data":{"revision":"20260622002111","splash":{"imageUrl":null,"enabled":false}
 
 http://192.168.254.127:8091/api/v1/app/versions/latest
-Response Text: {"code":0,"msg":"success","data":{"version":"1.5.6","description":"IOS 26 UI","downloadUrl":"https://app.fubonplus.com/download/fubang-v1.5.6.apk","iosUrl":"https://c0qjp.51xiuba.com/i/C99Z4XA9XOE4ZGGI","isForce":false,"isHotUpdate":false}}
+Response Text: {"code":0,"msg":"success","data":{"version":"1.5.6","description":"IOS 27 UI","downloadUrl":"https://app.fubonplus.com/download/fubang-v1.5.6.apk","iosUrl":"https://c0qjp.51xiuba.com/i/C99Z4XA9XOE4ZGGI","isForce":false,"isHotUpdate":false}}
 
 http://192.168.254.127:8091/api/v1/auth/login
 content-type: application/json; charset=utf-8
@@ -1709,7 +1709,7 @@ lib/features/auth/presentation/pages/login_page.dart
 23. 可以在 Web/Desktop 上响应式显示。
 24. 可以使用 liquid_glass_widgets 风格组件。
 25. 可以 debug/prod 环境隔离。
-26. prod 日志不泄露敏感信息。
+27. prod 日志不泄露敏感信息。
 27. 有 Crash Report 预留。
 28. 有 Analytics 预留。
 29. 有 Network Monitor 预留。

@@ -13,7 +13,7 @@ fi
 
 # 1. 处理名称格式
 FEATURE_NAME_SNAKE=$(echo "$1" | tr '[:upper:]' '[:lower:]' | sed 's/-/_/g')
-FEATURE_NAME_PASCAL=$(echo "$FEATURE_NAME_SNAKE" | sed -r 's/(^|_)([a-z])/\U\2/g')
+FEATURE_NAME_PASCAL=$(echo "$FEATURE_NAME_SNAKE" | awk -F_ '{out=""; for(i=1;i<=NF;i++) out=out toupper(substr($i,1,1)) substr($i,2); print out}')
 
 BASE_PATH="lib/features/$FEATURE_NAME_SNAKE"
 
@@ -108,8 +108,7 @@ final ${FEATURE_NAME_SNAKE}RepositoryProvider = Provider<${FEATURE_NAME_PASCAL}R
 });
 
 class ${FEATURE_NAME_PASCAL}RepositoryImpl {
-  const ${FEATURE_NAME_PASCAL}RepositoryImpl({required ${FEATURE_NAME_PASCAL}Service service})
-      : _service = service;
+  const ${FEATURE_NAME_PASCAL}RepositoryImpl({required this._service});
 
   final ${FEATURE_NAME_PASCAL}Service _service;
 
@@ -134,11 +133,11 @@ import '../../data/repositories/${FEATURE_NAME_SNAKE}_repository_impl.dart';
 
 /// 状态控制器：管理 Loading, Error, Success
 final ${FEATURE_NAME_SNAKE}ControllerProvider =
-    AutoDisposeAsyncNotifierProvider<${FEATURE_NAME_PASCAL}Controller, void>(
+    AsyncNotifierProvider<${FEATURE_NAME_PASCAL}Controller, void>(
   ${FEATURE_NAME_PASCAL}Controller.new,
 );
 
-class ${FEATURE_NAME_PASCAL}Controller extends AutoDisposeAsyncNotifier<void> {
+class ${FEATURE_NAME_PASCAL}Controller extends AsyncNotifier<void> {
   @override
   Future<void> build() async {}
 
@@ -165,7 +164,7 @@ import '../../../../core/widgets/glass_scaffold.dart';
 import '../../../../shared/widgets/page_container.dart';
 import '../controllers/${FEATURE_NAME_SNAKE}_controller.dart';
 
-/// 模块页面：使用 GlassScaffold 保证视觉一致性
+/// 模块页面：使用 AppGlassScaffold 保证视觉一致性
 class ${FEATURE_NAME_PASCAL}Page extends ConsumerWidget {
   const ${FEATURE_NAME_PASCAL}Page({super.key});
 
@@ -173,7 +172,7 @@ class ${FEATURE_NAME_PASCAL}Page extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(${FEATURE_NAME_SNAKE}ControllerProvider);
 
-    return GlassScaffold(
+    return AppGlassScaffold(
       appBar: const AppGlassAppBar(title: '${FEATURE_NAME_PASCAL}'),
       body: PageContainer(
         child: Column(

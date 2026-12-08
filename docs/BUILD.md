@@ -40,14 +40,9 @@ flutter run -d ios
 # Android 模拟器 / 真机
 flutter run -d android
 
-# 指定局域网 API（单域，禁用主备 failover）
-flutter run --dart-define=API_BASE_URL=http://192.168.254.127:8091
-
-# 模拟主备域名（至少 2 个 host）
-flutter run --dart-define=API_BACKUP_HOSTS=http://192.168.254.127:8091,http://192.168.254.127:8092
-
-# 全量 HTTP 日志（排查接口）
-flutter run --dart-define=VERBOSE_HTTP=true
+# 应用只读 APP_ENV，见 lib/app/environment/app_environment.dart
+flutter run --dart-define=APP_ENV=debug
+flutter run --dart-define=APP_ENV=prod
 
 # Chrome Web
 flutter run -d chrome
@@ -69,28 +64,28 @@ flutter build ipa --release --no-codesign
 
 ```
 build/ios/ipa/
-  fubang.ipa          # 或 *.ipa
+  flutter_starter_template.ipa
 build/ios/archive/    # Xcode archive
 ```
 
-**指定 API 域名**：
+**指定环境**（应用只读 `APP_ENV`）：
 
 ```bash
-flutter build ipa --release --no-codesign --dart-define=API_BACKUP_HOSTS=https://app.example.com,https://example.com
+flutter build ipa --release --no-codesign --dart-define=APP_ENV=prod
 ```
 
-**主域 + 备用域名（App 主备 failover）**：
+**覆盖 pubspec 版本**：
 
 ```bash
 flutter build ipa --release --no-codesign \
-  --build-name=1.3.3 \
-  --build-number=34 \
-  --dart-define=API_BACKUP_HOSTS=https://app.example.com,https://example.com
+  --build-name=1.0.0 \
+  --build-number=1 \
+  --dart-define=APP_ENV=prod
 ```
 
 ### 3.2 带版本号
 
-版本也可写在 `pubspec.yaml`（当前 `version: 1.3.3+34`），或命令行覆盖：
+版本也可写在 `pubspec.yaml`（当前 `version: 1.0.0+1`），或命令行覆盖：
 
 ```bash
 flutter build ipa --release --no-codesign \
@@ -112,15 +107,7 @@ flutter build ipa --release
 ### 3.4 仅构建 iOS App（不打包 IPA）
 
 ```bash
-flutter build ios --release --no-codesign
-```
-```bash
-flutter build ipa --release --no-codesign --dart-define=API_BASE_URL=https://fb.ev8l8.com 
-```
-```bash
-flutter build ipa --release --no-codesign --dart-define=API_BASE_URL=https://fb.ev8l8.com 
-flutter build ipa --release --no-codesign \
-  --dart-define=API_BACKUP_HOSTS=https://app.fubonplus.com,https://app.fubang.vip
+flutter build ios --release --no-codesign --dart-define=APP_ENV=prod
 ```
 
 再用 Xcode：`Product → Archive` 手动归档。
@@ -141,7 +128,7 @@ flutter build ipa --release --no-codesign
 | Signing 失败 | Xcode 打开 `ios/Runner.xcworkspace`，选 Team，勾选 Automatically manage signing |
 | Pod 相关错误 | `cd ios && pod install --repo-update` |
 | 架构 / 模拟器 | Release 包打真机/arm64；模拟器用 `flutter run -d ios` |
-| 更新检测 | iOS 走 App Store / 接口下发的 `iosUrl`，见 [`Constants.iosAppStoreUrl`](../lib/common/values/constants.dart) |
+| 更新检测 | 下载地址读 `downloadUrl` 或 `iosUrl`，见 `lib/features/version/data/models/version_info_model.dart` |
 
 ---
 
@@ -161,23 +148,16 @@ flutter build ipa --release --no-codesign
 # 打包前 clean
 CLEAN=1 ./scripts/build_apk.sh 1.3.4 35
 
-# 指定 API 主域（单域模式）
-API_BASE_URL=https://app.example.com ./scripts/build_apk.sh 1.3.4 35
-
-# 注入备用 API 域名
-API_BACKUP_HOSTS='https://app.example.com,https://example.com' \
-  ./scripts/build_apk.sh 1.3.4 35
-
-# 发布说明（写入管理后台）
-DESCRIPTION='修复行情颜色' ./scripts/build_apk.sh 1.3.4 35
-
-# 只打包，不自动应用 release SQL（仍会生成 SQL 文件）
-SKIP_RELEASE_DB=1 ./scripts/build_apk.sh 1.3.4 35
+# 脚本会把这两个变量传给 flutter。lib/ 不读它们，只读 APP_ENV。
+API_BASE_URL=https://app.example.com WS_BASE_URL=wss://app.example.com \
+  ./scripts/build_apk.sh 1.0.0 1
 ```
+
+`scripts/build_apk_lib.sh` 会调用 `scripts/release_version_sql.sh`。该文件不在仓库里，脚本打印「跳过: 未找到 release_version_sql.sh」，不生成 SQL。`API_BACKUP_HOSTS`、`DESCRIPTION`、`SKIP_RELEASE_DB` 不会改变这次打包。
 
 ### 4.2 自动递增版本（推荐日常发版）
 
-[`build/version.next`](../build/version.next) 记录下次版本，`build_apk_next.sh` 打完后自动 bump：
+`scripts/build_apk_lib.sh` 把下次版本写到 `build/version.next`。这个文件要跑过 `scripts/build_apk_next.sh` 才出现，仓库里没有。
 
 ```bash
 # 按 version.next 打包并递增
@@ -188,18 +168,18 @@ API_BASE_URL=https://app.example.com WS_BASE_URL=wss://app.example.com \
   ./scripts/build_apk_next.sh -d "bug fix"
 
 # 重置下次版本
-./scripts/build_apk_next.sh init 1.3.0 30
+./scripts/build_apk_next.sh init 1.0.0 1
 ```
 
 ### 4.3 手动 flutter 命令
 
 ```bash
 flutter build apk --release \
-  --build-name=1.3.4 \
-  --build-number=35 \
+  --build-name=1.0.0 \
+  --build-number=1 \
   --obfuscate \
   --split-debug-info=dist/release/debug-info \
-  --dart-define=API_BACKUP_HOSTS=https://app.example.com,https://example.com
+  --dart-define=APP_ENV=prod
 ```
 
 ---
@@ -209,21 +189,9 @@ flutter build apk --release \
 ```bash
 # 标准 Release（图标 tree-shake）
 flutter build web --release --tree-shake-icons
-
-# 或使用项目脚本（支持环境变量）
-./build_web.sh
 ```
 
-**Web 常用环境变量**（见 [`build_web.sh`](../build_web.sh)）：
-
-```bash
-API_BASE_URL=http://192.168.x.x:8091 ./build_web.sh
-MEDIA_CDN_URL=https://cdn.example.com ./build_web.sh
-BASE_HREF=/app/ ./build_web.sh          # 非根路径部署
-CLEAN=1 ./build_web.sh
-```
-
-产物：`build/web/`，脚本会打成 `dist/release/fubang-web.zip`。
+仓库里没有 `build_web.sh`。产物在 `build/web/`。
 
 > Web Release 使用浏览器当前域名作为 API，**不参与** App 主备 failover。
 
@@ -231,22 +199,15 @@ CLEAN=1 ./build_web.sh
 
 ## 6. 编译期参数（dart-define）汇总
 
-| 变量 | 用途 | 典型场景 |
-| --- | --- | --- |
-| `API_BASE_URL` | 强制唯一 API 根地址 | 本地调试、单域部署；**禁用 failover** |
-| `API_BACKUP_HOSTS` | 备用 API，逗号分隔 | Release App 主备切换 |
-| `MEDIA_CDN_URL` | 媒体 CDN 根地址 | 视频/HLS 与 API 不同域 |
-| `CHAT_HTML_BASE_URL` | 客服 H5 根地址 | chat.html 独立域名 |
-| `VERBOSE_HTTP` | 打印完整 HTTP 日志 | Debug 排查 |
-| `BINANCE_REST_BASE_URL` | 秒合约 K 线 REST 代理 | 币安反代 |
-| `QUOTE_MARKET_WS_URL` | 秒合约 Binance WS | Web 451 等场景 |
-
-示例（iOS Release + 主备）：
+| 变量 | 谁读取 |
+| --- | --- |
+| `APP_ENV` | `lib/app/environment/app_environment.dart`。`prod` 为正式，其他值是 debug。 |
+| `API_BASE_URL`、`WS_BASE_URL` | `scripts/build_apk_lib.sh` 会传给 `flutter build`。`lib/` 里没有对应的 `fromEnvironment`。 |
 
 ```bash
 flutter build ipa --release --no-codesign \
-  --build-name=1.3.4 --build-number=35 \
-  --dart-define=API_BACKUP_HOSTS=https://app.example.com,https://example.com
+  --build-name=1.0.0 --build-number=1 \
+  --dart-define=APP_ENV=prod
 ```
 
 ---
@@ -255,11 +216,11 @@ flutter build ipa --release --no-codesign \
 
 | 来源 | 说明 |
 | --- | --- |
-| `pubspec.yaml` | `version: 1.3.3+34`（名称 + 构建号） |
-| `build/version.next` | `build_apk_next.sh` 维护的下次 Android 版本 |
+| `pubspec.yaml` | `version: 1.0.0+1`（名称 + 构建号） |
+| `build/version.next` | `scripts/build_apk_next.sh` 写入。未打包前仓库里没有这个文件。 |
 | `--build-name` / `--build-number` | 命令行覆盖，iOS/Android 通用 |
 
-Android 发版后更新管理后台：`scripts/release_version_sql.sh`（`build_apk.sh` 末尾会自动调用，除非 `SKIP_RELEASE_DB=1`）。
+`scripts/release_version_sql.sh` 不在仓库里。`scripts/build_apk_lib.sh` 找不到它就跳过。
 
 ---
 

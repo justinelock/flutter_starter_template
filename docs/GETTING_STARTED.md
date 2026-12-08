@@ -30,7 +30,7 @@
 | 工具 | 版本建议 | 检查命令 |
 |------|----------|----------|
 | Flutter | Stable 通道 | `flutter --version` |
-| Dart | ≥ 3.12（见 `pubspec.yaml`） | 随 Flutter 附带 |
+| Dart | `sdk: ^3.12.1`（见 `pubspec.yaml`） | 随 Flutter 附带 |
 | IDE | VS Code / Android Studio / Cursor | 安装 Dart + Flutter 插件 |
 | 模拟器或真机 | iOS Simulator / Android Emulator | `flutter devices` |
 
@@ -407,7 +407,7 @@ GoRoute(
 
 当前 `api_interceptor.dart` **只打日志**。上线前你需要：
 
-1. 从 `SecureStorage` 读取 Token
+1. 从 `SecureStorageService`（`lib/core/storage/secure_storage_service.dart`）读取 Token
 2. 在拦截器写入 `Authorization` 头
 3. 处理 401（刷新 Token 或强制登出）
 
@@ -506,7 +506,7 @@ flutter test
 | Day 1 | 跑通项目、Mock 登录、改首页文案 | 本文 §2、§8 |
 | Day 2 | 读懂路由守卫 + Auth 状态机 | [ARCHITECTURE.md §5–6](./ARCHITECTURE.md) |
 | Day 3 | 新增一个简单页面 + l10n | 本文 §10 |
-| Day 4 | 读设计 Token，做一个玻璃卡片列表 | `iphone_17_pro_ui_theme.md`、`ios_font.md` |
+| Day 4 | 读设计 Token，做一个玻璃卡片列表 | `IPHONE_17_PRO_UI_THEME.md`、`IOS_FONT.md` |
 | Day 5 | 对接 RemoteAuth 或写 Fake 测试 | 本文 §11–12 |
 | 上线前 | 完成 Fork 清单全部必做项 | [TEMPLATE_CHECKLIST.md](./TEMPLATE_CHECKLIST.md) |
 

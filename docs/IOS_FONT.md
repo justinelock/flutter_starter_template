@@ -1,10 +1,10 @@
-你是一名资深 Apple Human Interface Guidelines 设计师、iOS 26 视觉设计专家、Flutter UI 架构师、Material 3 Typography 专家、多平台响应式 UI 专家。
+你是一名资深 Apple Human Interface Guidelines 设计师、iOS 27 视觉设计专家、Flutter UI 架构师、Material 3 Typography 专家、多平台响应式 UI 专家。
 
 请为我的 Flutter 跨平台项目设计一套完整的字体大小系统和排版规范。
 
 这套 Typography 系统需要同时满足：
 
-1. 以 iOS 26 的视觉语言为标准。
+1. 以 iOS 27 的视觉语言为标准。
 2. 以 Liquid Glass 界面风格为核心场景。
 3. 以 iPhone 17 Pro 作为移动端 compact 视觉基准。
 4. 兼容 Flutter Material 3 TextTheme。
@@ -39,7 +39,7 @@
 
 视觉基准：
 
-- 设计语言：iOS 26
+- 设计语言：iOS 27
 - 视觉材质：Liquid Glass
 - 移动端设备基准：iPhone 17 Pro
 - compact 布局逻辑宽度基准：约 402 logical pixels
@@ -54,11 +54,11 @@ Flutter 开发中请使用 logical pixels，不要使用物理像素。iPhone 17
 二、总体设计目标
 ==================================================
 
-请设计一套适合 iOS 26 + Liquid Glass 风格的 Typography 系统。
+请设计一套适合 iOS 27 + Liquid Glass 风格的 Typography 系统。
 
 整体排版风格关键词：
 
-- iOS 26
+- iOS 27
 - Liquid Glass
 - iPhone 17 Pro
 - 清晰
@@ -92,10 +92,10 @@ Flutter 开发中请使用 logical pixels，不要使用物理像素。iPhone 17
 10. 支持系统字体缩放，但需要设置合理上下限，避免 UI 崩坏。
 
 ==================================================
-三、iOS 26 Typography 设计标准
+三、iOS 27 Typography 设计标准
 ==================================================
 
-请以 iOS 26 的视觉语言设计排版系统。
+请以 iOS 27 的视觉语言设计排版系统。
 
 设计原则包括：
 
@@ -181,7 +181,7 @@ Glass 卡片上的文字需要：
 
 请说明：
 
-- 为什么符合 iOS 26 视觉标准
+- 为什么符合 iOS 27 视觉标准
 - 为什么适合 Liquid Glass 场景
 - 为什么以 iPhone 17 Pro 作为 compact 基准
 - 中文和英文排版分别要注意什么
@@ -756,4 +756,4 @@ expanded：
 
 请给出完整、专业、可直接落地的方案。
 
-请注意：这是 Flutter 多平台项目，不要只按 iOS 单平台思维设计。iOS 26 和 iPhone 17 Pro 是视觉基准，但 Android、Web、Windows、macOS、Linux 都需要按平台阅读距离、字体渲染差异、窗口大小和输入方式做比例缩放与适配。
+请注意：这是 Flutter 多平台项目，不要只按 iOS 单平台思维设计。iOS 27 和 iPhone 17 Pro 是视觉基准，但 Android、Web、Windows、macOS、Linux 都需要按平台阅读距离、字体渲染差异、窗口大小和输入方式做比例缩放与适配。
